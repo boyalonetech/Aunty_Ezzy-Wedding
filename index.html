@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Okorie & Ijeoma's Wedding</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    
+    <style>
+      /* Custom animations */
+      .heart {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.15);
+        font-size: 20px;
+        animation: float 15s infinite linear;
+        pointer-events: none;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.5;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 214, 204, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(255, 214, 204, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 214, 204, 0);
+        }
+      }
+
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    </style>
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'cormorant': ['"Cormorant Garamond"', 'serif'],
+              'dancing': ['"Dancing Script"', 'cursive'],
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 1.5s ease-out',
+              'pulse-slow': 'pulse 2s infinite',
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  
+  <body class="overflow-hidden h-screen w-screen">
+    <!-- Floating hearts background -->
+    <div id="heartsContainer" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></div>
+
+    <!-- Main content -->
+    <div class="relative h-screen w-screen flex items-center justify-center bg-gradient-to-br from-amber-50 to-rose-50">
+      <!-- Background image with overlay -->
+      <div 
+        class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('./aunty2.jpg')"
+      ></div>
+      
+      <!-- Content container -->
+      <div class="relative z-10 text-center px-4 py-8 sm:px-6 sm:py-12 max-w-4xl w-full mx-auto animate-fade-in-up">
+          
+          <!-- Couple Name -->
+          <h1 class="font-dancing text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-4 md:mb-6">
+            Okorie & Ijeoma
+          </h1>
+          
+          <!-- Tagline -->
+          <p class="font-cormorant text-xl sm:text-2xl md:text-3xl text-white/90 italic mb-6 md:mb-8">
+            We're Getting Married
+          </p>
+          
+          <!-- Date -->
+          <div class="inline-flex items-center gap-3 bg-white/15 backdrop-blur-sm rounded-full px-6 py-3 md:px-8 md:py-4 border border-white/30  mb-8 md:mb-12">
+            <i class="fas fa-heart text-rose-200 text-lg md:text-xl"></i>
+            <span class="font-cormorant text-white text-xl sm:text-2xl md:text-3xl font-semibold">
+              10th January 2026
+            </span>
+            <i class="fas fa-heart text-rose-200 text-lg md:text-xl"></i>
+          </div>
+          
+          <!-- Countdown -->
+          <div class="mb-10 md:mb-16">
+            <h3 class="font-cormorant text-2xl sm:text-3xl md:text-4xl text-rose-200 font-semibold mb-6 md:mb-8">
+              Counting the Moments
+            </h3>
+            
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
+              <!-- Days -->
+              <div class="group bg-white/15 backdrop-blur-sm rounded-2xl border border-white/10 p-4 sm:p-5 md:p-6 min-w-[100px] sm:min-w-[120px] transition-all duration-300 hover:bg-white/25 hover:-translate-y-2">
+                <div id="days" class="font-cormorant text-white text-4xl sm:text-5xl md:text-6xl font-bold">
+                  00
+                </div>
+                <div class="font-cormorant text-rose-200 text-sm sm:text-base uppercase tracking-wider mt-2">
+                  Days
+                </div>
+              </div>
+              
+              <!-- Hours -->
+              <div class="group bg-white/15 backdrop-blur-sm rounded-2xl border border-white/10 p-4 sm:p-5 md:p-6 min-w-[100px] sm:min-w-[120px] transition-all duration-300 hover:bg-white/25 hover:-translate-y-2">
+                <div id="hours" class="font-cormorant text-white text-4xl sm:text-5xl md:text-6xl font-bold">
+                  00
+                </div>
+                <div class="font-cormorant text-rose-200 text-sm sm:text-base uppercase tracking-wider mt-2">
+                  Hours
+                </div>
+              </div>
+              
+              <!-- Minutes -->
+              <div class="group bg-white/15 backdrop-blur-sm rounded-2xl border border-white/10 p-4 sm:p-5 md:p-6 min-w-[100px] sm:min-w-[120px] transition-all duration-300 hover:bg-white/25 hover:-translate-y-2">
+                <div id="minutes" class="font-cormorant text-white text-4xl sm:text-5xl md:text-6xl font-bold">
+                  00
+                </div>
+                <div class="font-cormorant text-rose-200 text-sm sm:text-base uppercase tracking-wider mt-2">
+                  Minutes
+                </div>
+              </div>
+              
+              <!-- Seconds -->
+              <div class="group bg-white/15 backdrop-blur-sm rounded-2xl border border-white/10 p-4 sm:p-5 md:p-6 min-w-[100px] sm:min-w-[120px] transition-all duration-300 hover:bg-white/25 hover:-translate-y-2">
+                <div id="seconds" class="font-cormorant text-white text-4xl sm:text-5xl md:text-6xl font-bold">
+                  00
+                </div>
+                <div class="font-cormorant text-rose-200 text-sm sm:text-base uppercase tracking-wider mt-2">
+                  Seconds
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Join Button -->
+          <button
+          onclick="meet()" 
+            id="joinButton"
+            class="group relative overflow-hidden bg-gradient-to-r from-amber-800 to-rose-800 hover:from-amber-900 hover:to-rose-900 text-white font-cormorant text-xl sm:text-2xl md:text-3xl font-semibold px-10 py-4 sm:px-12 sm:py-5 md:px-16 md:py-6 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-2 hover:scale-105"
+          >
+            <i class="fas fa-video mr-3 group-hover:scale-110 transition-transform duration-300"></i>
+            Join Wedding Online
+            <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
+          </button>
+          
+        </div>
+      </div>
+    </div>
+
+    <script>
+function meet() {
+    window.location.href ="https://meet.google.com/drz-cvsz-otd"
+}
+
+
+      // Create floating hearts
+      function createHearts() {
+        const container = document.getElementById("heartsContainer");
+        const heartCount = 20;
+
+        for (let i = 0; i < heartCount; i++) {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.innerHTML = "❤";
+
+          // Random properties
+          const size = Math.random() * 25 + 15;
+          const left = Math.random() * 100;
+          const delay = Math.random() * 15;
+          const duration = Math.random() * 10 + 15;
+
+          heart.style.fontSize = `${size}px`;
+          heart.style.left = `${left}%`;
+          heart.style.animationDelay = `${delay}s`;
+          heart.style.animationDuration = `${duration}s`;
+
+          container.appendChild(heart);
+        }
+      }
+
+      // Countdown timer
+      function updateCountdown() {
+        const weddingDate = new Date("January 10, 2026 11:00:00").getTime();
+        const now = new Date().getTime();
+        const timeLeft = weddingDate - now;
+
+        if (timeLeft > 0) {
+          const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          );
+          const minutes = Math.floor(
+            (timeLeft % (1000 * 60 * 60)) / (1000 * 60)
+          );
+          const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+          document.getElementById("days").textContent = days
+            .toString()
+            .padStart(2, "0");
+          document.getElementById("hours").textContent = hours
+            .toString()
+            .padStart(2, "0");
+          document.getElementById("minutes").textContent = minutes
+            .toString()
+            .padStart(2, "0");
+          document.getElementById("seconds").textContent = seconds
+            .toString()
+            .padStart(2, "0");
+        } else {
+          // Wedding has happened
+          document.getElementById("days").textContent = "00";
+          document.getElementById("hours").textContent = "00";
+          document.getElementById("minutes").textContent = "00";
+          document.getElementById("seconds").textContent = "00";
+          
+          // Update button text
+          const joinBtn = document.getElementById("joinButton");
+          joinBtn.innerHTML = '<i class="fas fa-heart mr-3"></i>Wedding Complete';
+          joinBtn.classList.remove("hover:-translate-y-2", "hover:scale-105");
+          joinBtn.classList.add("cursor-default", "from-green-700", "to-green-800", "hover:from-green-700", "hover:to-green-800");
+        }
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        createHearts();
+        updateCountdown();
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+
+        // Join button click effect
+        const joinBtn = document.getElementById("joinButton");
+        joinBtn.addEventListener("click", function (e) {
+          // Create ripple effect
+          const ripple = document.createElement("span");
+          const rect = this.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const x = e.clientX - rect.left - size / 2;
+          const y = e.clientY - rect.top - size / 2;
+
+          ripple.style.cssText = `
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            width: ${size}px;
+            height: ${size}px;
+            top: ${y}px;
+            left: ${x}px;
+            pointer-events: none;
+          `;
+
+          this.appendChild(ripple);
+
+          // Remove ripple after animation
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+
+          // Show message (for demo)
+          setTimeout(() => {
+            alert("Thank you for your interest! The online wedding link will be shared closer to the date.");
+            // In a real implementation, you would redirect to the actual link:
+            // window.open("YOUR_ZOOM_OR_MEETING_LINK_HERE", "_blank");
+          }, 300);
+        });
+      });
+    </script>
+  </body>
+</html>
