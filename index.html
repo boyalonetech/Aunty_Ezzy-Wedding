@@ -177,15 +177,16 @@
           </div>
           
           <!-- Join Button -->
-          <button
-          onclick="meet()" 
+        <  a
+          href= "meet.google.com/mif-mxxa-kjd"
+          
             id="joinButton"
             class="group relative overflow-hidden bg-gradient-to-r from-amber-800 to-rose-800 hover:from-amber-900 hover:to-rose-900 text-white font-cormorant text-xl sm:text-2xl md:text-3xl font-semibold px-10 py-4 sm:px-12 sm:py-5 md:px-16 md:py-6 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-2 hover:scale-105"
           >
             <i class="fas fa-video mr-3 group-hover:scale-110 transition-transform duration-300"></i>
             Join Wedding Online
             <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
-          </button>
+          </a>
           
         </div>
       </div>
@@ -304,11 +305,7 @@ function meet() {
           }, 600);
 
           // Show message (for demo)
-          setTimeout(() => {
-            alert("Thank you for your interest! You are joining the wedding meeting.");
-            // In a real implementation, you would redirect to the actual link:
-            // window.open("YOUR_ZOOM_OR_MEETING_LINK_HERE", "_blank");
-          }, 300);
+          
         });
       });
     </script>
